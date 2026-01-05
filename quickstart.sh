@@ -41,7 +41,7 @@ if ! docker ps &>/dev/null; then
     echo "  sudo systemctl start docker"
     echo ""
     echo "And that your user is in the docker group:"
-    echo "  sudo usermod -aG docker \$USER"
+    echo "  sudo usermod -aG docker $USER"
     echo "  newgrp docker"
     echo ""
     exit 1

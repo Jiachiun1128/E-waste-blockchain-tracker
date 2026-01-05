@@ -8,7 +8,9 @@ echo "E-waste Chaincode Validation Script"
 echo "====================================="
 echo ""
 
-CHAINCODE_DIR="/home/runner/work/E-waste-blockchain-tracker/E-waste-blockchain-tracker/chaincode/javascript"
+# Get the directory where this script is located
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+CHAINCODE_DIR="$SCRIPT_DIR"
 cd "$CHAINCODE_DIR" || exit 1
 
 echo "1. Checking directory structure..."
