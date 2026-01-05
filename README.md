@@ -38,23 +38,49 @@ This project implements a transparent and immutable tracking system for electron
 - Hyperledger Fabric v2.5.x
 - Fabric samples (test-network)
 
-### Deploy Chaincode
+### Option 1: Automated Deployment (Recommended)
 
-1. **Start Hyperledger Fabric test network:**
+Use the provided quick start script:
+
+```bash
+cd E-waste-blockchain-tracker
+./quickstart.sh
+```
+
+This script will:
+- Verify prerequisites
+- Stop any existing Fabric network
+- Start a fresh network
+- Deploy the e-waste chaincode automatically
+
+### Option 2: Manual Deployment
+
+1. **Troubleshoot Docker setup (if needed):**
+   ```bash
+   ./troubleshoot-docker.sh
+   ```
+
+2. **Validate chaincode structure:**
+   ```bash
+   cd chaincode/javascript
+   ./validate.sh
+   ```
+
+3. **Start Hyperledger Fabric test network:**
    ```bash
    cd ~/fabric-samples/test-network
    ./network.sh down
    ./network.sh up createChannel -ca
    ```
 
-2. **Deploy the e-waste chaincode:**
+4. **Deploy the e-waste chaincode:**
    ```bash
    ./network.sh deployCC -ccn ewaste \
      -ccp ~/E-waste-blockchain-tracker/chaincode/javascript \
      -ccl javascript
    ```
 
-3. **Test the deployment:**
+5. **Test the deployment:**
    ```bash
    # Initialize ledger with sample data
    peer chaincode invoke ... -c '{"function":"initLedger","Args":[]}'
@@ -80,14 +106,46 @@ See [chaincode/javascript/README.md](chaincode/javascript/README.md) for detaile
 
 ## Troubleshooting
 
+### Docker Socket Errors
+
 If you encounter Docker socket errors during deployment:
 
+**Quick Fix:**
+```bash
+# Run the automated troubleshooting script
+./troubleshoot-docker.sh
+```
+
+**Manual Steps:**
 1. Restart Docker: `sudo systemctl restart docker`
 2. Verify permissions: `ls -la /var/run/docker.sock`
 3. Add user to docker group: `sudo usermod -aG docker $USER`
-4. Clean Docker: `docker system prune -f`
+4. Re-login or run: `newgrp docker`
+5. Clean Docker: `docker system prune -f`
+
+### Common Issues
+
+**Issue**: `broken pipe` error during chaincode deployment
+**Solution**: Run `./troubleshoot-docker.sh` to diagnose and fix Docker connectivity issues
+
+**Issue**: Chaincode language not recognized  
+**Solution**: Use `-ccl javascript` instead of `-ccl node`
+
+**Issue**: Port already in use
+**Solution**: 
+```bash
+cd ~/fabric-samples/test-network
+./network.sh down
+docker ps -a | grep hyperledger | awk '{print $1}' | xargs -r docker rm -f
+```
 
 See [DEPLOYMENT.md](DEPLOYMENT.md) for comprehensive troubleshooting guide.
+
+## Helper Scripts
+
+- **`quickstart.sh`** - Automated deployment script
+- **`troubleshoot-docker.sh`** - Docker diagnostics and fixes
+- **`chaincode/javascript/validate.sh`** - Validate chaincode structure
 
 ## Technology Stack
 
