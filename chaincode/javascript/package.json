@@ -1,0 +1,18 @@
+{
+  "name": "ewaste-chaincode",
+  "version": "1.0.0",
+  "description": "E-waste tracking chaincode for Hyperledger Fabric",
+  "main": "index.js",
+  "engines": {
+    "node": ">=14"
+  },
+  "scripts": {
+    "start": "fabric-chaincode-node start"
+  },
+  "dependencies": {
+    "fabric-contract-api": "^2.5.0",
+    "fabric-shim": "^2.5.0"
+  },
+  "author": "E-waste Blockchain Tracker",
+  "license": "Apache-2.0"
+}
